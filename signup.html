@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - TravelExplorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') no-repeat center/cover;
+      position:relative;
+      overflow:hidden;
+    }
+
+     /* Existing styles above remain same */
+
+  /* Google button floating idle animation */
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+  }
+
+  .social-login a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:12px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    background:#fff;
+    color:#444;
+    border:1px solid #ddd;
+    transition:all 0.3s ease;
+    animation: float 3s ease-in-out infinite; /* floating effect */
+  }
+
+  .social-login a:hover{
+    transform: scale(1.07);
+    background:#f5f5f5;
+    box-shadow:0 6px 18px rgba(66,133,244,0.4); /* Google blue glow */
+  }
+
+  .social-login img{
+    width:20px;height:20px;
+  }
+    body::after{
+      content:"";
+      position:absolute;inset:0;
+      background:rgba(0,0,0,0.55);
+    }
+    .signup-container{
+      position:relative;
+      z-index:1;
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(20px);
+      border-radius:20px;
+      padding:40px 35px;
+      width:100%;max-width:420px;
+      color:#fff;
+      box-shadow:0 12px 40px rgba(0,0,0,0.35);
+      border:1px solid rgba(255,255,255,0.25);
+      animation:fadeIn 1s ease-in-out;
+      overflow:hidden;
+    }
+    /* glowing animated border */
+    .signup-container::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:20px;
+      padding:2px;
+      background:linear-gradient(135deg,#fcd34d,#06b6d4,#fcd34d);
+      background-size:300% 300%;
+      animation:borderGlow 6s ease infinite;
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+      pointer-events:none;
+    }
+    @keyframes borderGlow{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .signup-container h2{
+      text-align:center;
+      color:#fcd34d;
+      font-size:30px;
+      font-weight:800;
+      margin-bottom:25px;
+      text-shadow:0 2px 8px rgba(0,0,0,0.5);
+    }
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .input-box{
+      position:relative;
+    }
+    .input-box input{
+      width:100%;
+      padding:12px 40px 12px 15px;
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:12px;
+      font-size:15px;
+      outline:none;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      transition:.3s;
+    }
+    .input-box input:focus{
+      border-color:#fcd34d;
+      box-shadow:0 0 12px rgba(252,211,77,0.5);
+    }
+    .input-box input::placeholder{color:#cbd5e1;}
+    .input-box span{
+      position:absolute;
+      right:12px;top:50%;
+      transform:translateY(-50%);
+      font-size:18px;
+      color:#fcd34d;
+    }
+    .signup-container button{
+      padding:14px;
+      background:linear-gradient(90deg,#fcd34d,#fbbf24);
+      color:#1f2937;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.3s;
+    }
+    .signup-container button:hover{
+      transform:scale(1.05);
+      box-shadow:0 8px 20px rgba(252,211,77,0.5);
+    }
+    .social-login{
+      margin-top:20px;
+    }
+
+    
+    .social-login a{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      transition:.3s;
+      background:#fff;
+      color:#444;
+      border:1px solid #ddd;
+    }
+    .social-login a:hover{
+      background:#f5f5f5;
+    }
+    .social-login img{
+      width:20px;height:20px;
+    }
+    .signup-container p{
+      text-align:center;
+      font-size:14px;
+      color:#f1f5f9;
+      margin-top:15px;
+    }
+    .signup-container a{
+      color:#fcd34d;
+      font-weight:600;
+      text-decoration:none;
+    }
+    .signup-container a:hover{text-decoration:underline;}
+
+      </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create Your Account</h2>
+    <form>
+      <div class="input-box">
+        <input type="text" placeholder="Full Name" required>
+        <span>👤</span>
+      </div>
+      <div class="input-box">
+        <input type="email" placeholder="Email Address" required>
+        <span>📧</span>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Password" required>
+        <span>🔒</span>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Confirm Password" required>
+        <span>✅</span>
+      </div>
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="social-login">
+      <a href="#">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo">
+        Continue with Google
+      </a>
+    </div>
+
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+    <a href="index.html" aria-posinset="center">Go To Home</a>
+  </div>
+</body>
+</html>
